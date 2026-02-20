@@ -19,7 +19,7 @@ export class FilterMenu {
 
   async setTheFilter(filter: string, option: string) {
     const filterLocator = this.filterName.getByText(filter, { exact: true });
-    const container = await this.filterContainer.filter({ has: filterLocator });
+    const container = this.filterContainer.filter({ has: filterLocator });
     await filterLocator.click();
     await container.locator(this.showMoreButton).click();
     await container.locator(this.filterOption).getByText(option, { exact: true }).click();
